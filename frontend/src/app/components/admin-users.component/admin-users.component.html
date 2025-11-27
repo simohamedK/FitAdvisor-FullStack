@@ -1,0 +1,106 @@
+<h2>Gérer les Utilisateurs</h2>
+
+<div class="row">
+  <div class="col-md-4">
+    <h3>{{ isEditing ? 'Modifier' : 'Ajouter' }} un utilisateur</h3>
+    
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="admin-name" class="form-label">Nom</label>
+        <input id="admin-name" type="text" class="form-control" formControlName="name">
+      </div>
+      <div class="mb-3">
+        <label for="admin-email" class="form-label">Email</label>
+        <input id="admin-email" type="email" class="form-control" formControlName="email">
+      </div>
+      <div class="mb-3">
+        <label for="admin-pass" class="form-label">Mot de passe</label>
+        <input id="admin-pass" type="password" class="form-control" formControlName="password" 
+               [placeholder]="isEditing ? '(Laisser vide pour ne pas changer)' : 'Requis pour la création'">
+      </div>
+      <div class="mb-3">
+        <label for="admin-role" class="form-label">Rôle</label>
+        <select id="admin-role" class="form-select" formControlName="role">
+          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+        </select>
+      </div>
+      
+      <hr>
+      <p class="text-muted">Profil (optionnel)</p>
+      
+      <div class="mb-3">
+        <label for="admin-objectif" class="form-label">Objectif</label>
+        <select id="admin-objectif" class="form-select" formControlName="objectif">
+          <option [ngValue]="null">Choisir...</option>
+          <option *ngFor="let o of objectifs" [value]="o">{{ o | titlecase }}</option>
+        </select>
+      </div>
+      
+      <div class="mb-3">
+        <label for="admin-niveau" class="form-label">Niveau</label>
+        <select id="admin-niveau" class="form-select" formControlName="niveau">
+          <option [ngValue]="null">Choisir...</option>
+          <option *ngFor="let n of niveaux" [value]="n">{{ n | titlecase }}</option>
+        </select>
+      </div>
+      
+      <div class="mb-3">
+        <label for="admin-poids" class="form-label">Poids (kg)</label>
+        <input id="admin-poids" type="number" class="form-control" formControlName="poids">
+      </div>
+      
+      <div class="mb-3">
+        <label for="admin-taille" class="form-label">Taille (cm)</label>
+        <input id="admin-taille" type="number" class="form-control" formControlName="taille">
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">
+        {{ isEditing ? 'Mettre à jour' : 'Créer' }}
+      </button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">
+        Annuler
+      </button>
+    </form>
+  </div>
+
+  <div class="col-md-8">
+    <h3>Liste des utilisateurs</h3>
+    
+    <div *ngIf="isLoading" class="text-center">
+      <div class="spinner-border"></div>
+    </div>
+    
+    <table *ngIf="!isLoading" class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Profil (Obj / Niv / Poids)</th> <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{'bg-primary': user.role === 'ADMIN', 'bg-secondary': user.role === 'USER'}">
+              {{ user.role }}
+            </span>
+          </td>
+          <td>
+            <small *ngIf="user.objectif">{{ user.objectif | titlecase }} / {{ user.niveau | titlecase }} / {{ user.poids }}kg</small>
+            <small *ngIf="!user.objectif" class="text-muted">(Non défini)</small>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="editUser(user)">Modifier</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteUser(user.id)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

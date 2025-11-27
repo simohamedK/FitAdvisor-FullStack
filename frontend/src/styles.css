@@ -1,0 +1,12 @@
+.fa-heart.liked {
+  color: #e74c3c; /* Rouge */
+}
+
+.rating-stars {
+  font-size: 1.8rem;
+  color: #FFD700; /* Couleur Or */
+  cursor: pointer;
+}
+.rating-stars .fa-star {
+  margin-right: 5px;
+}

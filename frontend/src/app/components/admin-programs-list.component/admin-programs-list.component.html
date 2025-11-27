@@ -1,0 +1,29 @@
+<h2>Gérer les Programmes
+  <button class="btn btn-primary float-end" (click)="createNewProgram()">
+    + Créer un Programme
+  </button>
+</h2>
+<p>Créez et modifiez les plans d'entraînement pour les utilisateurs.</p>
+<div *ngIf="isLoading" class="spinner-border"></div>
+
+<table *ngIf="!isLoading" class="table table-hover">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Niveau</th>
+      <th>Nb. Exercices</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of programs">
+      <td>{{ p.name }}</td>
+      <td><span class="badge bg-secondary">{{ p.level | titlecase }}</span></td>
+      <td>{{ p.workouts.length }}</td>
+      <td>
+        <a [routerLink]="['/admin/programs/edit', p.id]" class="btn btn-sm btn-warning me-2">Gérer</a>
+        <button class="btn btn-sm btn-danger" (click)="deleteProgram(p.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

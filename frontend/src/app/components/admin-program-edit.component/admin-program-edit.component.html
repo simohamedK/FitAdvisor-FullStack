@@ -1,0 +1,91 @@
+<div *ngIf="isLoading" class="spinner-border"></div>
+
+<div *ngIf="program">
+  <h2>Gérer le Programme : {{ program.name }}</h2>
+  
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">Détails du Programme</div>
+        <div class="card-body">
+          <form [formGroup]="programForm" (ngSubmit)="onUpdateProgramDetails()">
+            <div class="mb-3">
+              <label class="form-label">Nom du Programme</label>
+              <input type="text" class="form-control" formControlName="name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" formControlName="description" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Niveau</label>
+              <select class="form-select" formControlName="level">
+                <option *ngFor="let n of niveaux" [value]="n">{{ n | titlecase }}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer les détails</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="card mt-4">
+        <div class="card-header">Ajouter un Exercice</div>
+        <div class="card-body">
+          <form [formGroup]="workoutForm" (ngSubmit)="onAddWorkout()">
+            <div class="mb-3">
+              <label class="form-label">Exercice</label>
+              <select class="form-select" formControlName="exerciseId">
+                <option [ngValue]="null">Choisir...</option>
+                <option *ngFor="let e of allExercises" [value]="e.id">{{ e.name }}</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="col-4 mb-3">
+                <label class="form-label">Jour N°</label>
+                <input type="number" class="form-control" formControlName="dayNumber">
+              </div>
+              <div class="col-4 mb-3">
+                <label class="form-label">Séries</label>
+                <input type="text" class="form-control" formControlName="sets">
+              </div>
+              <div class="col-4 mb-3">
+                <label class="form-label">Reps</label>
+                <input type="text" class="form-control" formControlName="reps">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success" [disabled]="workoutForm.invalid">+ Ajouter l'exercice</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-8">
+      <h3>Exercices du Programme</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Jour</th>
+            <th>Exercice</th>
+            <th>Séries</th>
+            <th>Reps</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="program.workouts.length === 0">
+            <td colspan="5" class="text-center">Ce programme est vide.</td>
+          </tr>
+          <tr *ngFor="let w of program.workouts">
+            <td>{{ w.dayNumber }}</td>
+            <td>{{ w.exercise.name }}</td>
+            <td>{{ w.sets }}</td>
+            <td>{{ w.reps }}</td>
+            <td>
+              <button class="btn btn-sm btn-danger" (click)="onRemoveWorkout(w.id)">Retirer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

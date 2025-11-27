@@ -1,0 +1,173 @@
+<h2>Tableau de Bord Administrateur</h2>
+<p>Statistiques en temps réel de la plateforme FitAdvisor.</p>
+
+<div *ngIf="isLoading" class="text-center my-5">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Chargement des statistiques...</span>
+  </div>
+</div>
+
+<div *ngIf="!isLoading && stats" class="row">
+  
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-primary shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Utilisateurs</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalUsers }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-users fa-2x text-gray-300"></i> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-success shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Exercices</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalExercises }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-dumbbell fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-danger shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Total Admins</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalAdmins }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-user-shield fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-secondary shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Utilisateurs Normaux</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalNormalUsers }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-user fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!isLoading && stats" class="row">
+
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-warning shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Obj. Prise de Masse</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalPriseDeMasse }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-weight-hanging fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-info shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Obj. Perte de Poids</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalPerteDePoids }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-fire fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-info shadow h-100 py-2">
+      <div class="card-body">
+        <div class="row no-gutters align-items-center">
+          <div class="col mr-2">
+            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Utilisateurs "Débutant"</div>
+            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalDebutants }}</div>
+          </div>
+          <div class="col-auto">
+            <i class="fas fa-running fa-2x text-gray-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr>
+
+<h4>Panneaux de Gestion</h4>
+
+<div class="row">
+
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-dumbbell fa-3x text-primary mb-3"></i>
+        <h5 class="card-title">Gérer les Exercices</h5>
+        <p class="card-text">Ajouter, modifier ou supprimer des exercices du catalogue. C'est ici que vous alimentez la base de données.</p>
+        <a routerLink="/admin/exercises" class="btn btn-primary">
+          Accéder au CRUD Exercices
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-users-cog fa-3x text-success mb-3"></i>
+        <h5 class="card-title">Gérer les Utilisateurs</h5>
+        <p class="card-text">Consulter la liste des inscrits, modifier leurs rôles (USER/ADMIN) ou supprimer des comptes.</p>
+        <a routerLink="/admin/users" class="btn btn-success">
+          Accéder au CRUD Utilisateurs
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-clipboard-list fa-3x text-info mb-3"></i>
+        <h5 class="card-title">Gérer les Programmes</h5>
+        <p class="card-text">Créer des plans d'entraînement complets (Jour 1, Jour 2...) que les utilisateurs pourront suivre.</p>
+        <a routerLink="/admin/programs" class="btn btn-info">
+          Accéder au CRUD Programmes
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

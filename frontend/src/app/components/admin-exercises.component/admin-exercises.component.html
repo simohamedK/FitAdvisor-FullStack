@@ -1,0 +1,84 @@
+<h2>Gérer les Exercices</h2>
+
+<div class="row">
+  <div class="col-lg-4" style="position: sticky; top: 20px;">
+    <h3>{{ isEditing ? 'Modifier' : 'Ajouter' }} un exercice</h3>
+    
+    <form [formGroup]="exerciseForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="admin-name" class="form-label">Nom</label>
+        <input id="admin-name" type="text" class="form-control" formControlName="name">
+      </div>
+      <div class="mb-3">
+        <label for="admin-objectif" class="form-label">Objectif</label>
+        <select id="admin-objectif" class="form-select" formControlName="objectif">
+          <option [ngValue]="null">Choisir...</option>
+          <option *ngFor="let o of objectifs" [value]="o">{{ o | titlecase }}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="admin-niveau" class="form-label">Niveau</label>
+        <select id="admin-niveau" class="form-select" formControlName="niveau">
+          <option [ngValue]="null">Choisir...</option>
+          <option *ngFor="let n of niveaux" [value]="n">{{ n | titlecase }}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="admin-muscle" class="form-label">Muscle</label>
+        <input id="admin-muscle" type="text" class="form-control" formControlName="muscle">
+      </div>
+      <div class="mb-3">
+        <label for="admin-category" class="form-label">Catégorie</label>
+        <input id="admin-category" type="text" class="form-control" formControlName="category">
+      </div>
+      <div class="mb-3">
+        <label for="admin-image" class="form-label">URL de l'image</label>
+        <input id="admin-image" type="text" class="form-control" formControlName="imageUrl">
+      </div>
+      <div class="mb-3">
+        <label for="admin-desc" class="form-label">Description</label>
+        <textarea id="admin-desc" class="form-control" formControlName="description" rows="3"></textarea>
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="exerciseForm.invalid">
+        {{ isEditing ? 'Mettre à jour' : 'Créer' }}
+      </button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">
+        Annuler
+      </button>
+    </form>
+  </div>
+  
+  <div class="col-lg-8 d-flex flex-column" style="max-height: 90vh;">
+
+  <h3 class="pt-4 pb-4">
+    Liste actuelle ({{ exercises.length }})
+  </h3>
+
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+  
+  <div *ngIf="!isLoading" class="row row-cols-1 row-cols-md-2 g-4" style="flex-grow: 1; overflow-y: auto;">
+    
+    <div class="col" *ngFor="let exo of exercises">
+      <div class="card h-100">
+        <img [src]="exo.imageUrl || 'https://via.placeholder.com/150'" 
+             class="card-img-top" 
+             [alt]="exo.name" 
+             style="height: 150px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">{{ exo.name }}</h5>
+          <span class="badge bg-primary me-2">{{ exo.objectif | titlecase }}</span>
+          <span class="badge bg-secondary">{{ exo.niveau | titlecase }}</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-sm btn-warning me-2" (click)="editExercise(exo)">Modifier</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteExercise(exo.id)">Supprimer</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>

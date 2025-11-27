@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <h2 class="mb-4">Mon Journal d'Entraînement</h2>
+  
+  <div *ngIf="isLoading" class="text-center my-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && history.length === 0" class="alert alert-info">
+    Vous n'avez encore enregistré aucun exercice. Allez sur le catalogue pour commencer !
+  </div>
+
+  <div *ngIf="!isLoading && history.length > 0" class="timeline-container">
+    
+    <div class="timeline-item" *ngFor="let entry of history">
+      
+      <div class="timeline-dot"></div>
+      
+      <div class="timeline-content card">
+        <div class="card-body">
+          
+          <div *ngIf="editingEntryId !== entry.historyId">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="card-title text-primary mb-1">{{ entry.exerciseName }}</h5>
+              <small class="text-muted">{{ entry.date }}</small>
+            </div>
+            <p class="card-text mb-1"><b>Performance :</b> {{ entry.performance }}</p>
+            <p class="card-text mb-2"><b>Feedback :</b> {{ entry.feedback || '(Aucun feedback)' }}</p>
+            
+            <span class="badge bg-primary me-2">{{ entry.exerciseObjectif | titlecase }}</span>
+            <span class="badge bg-secondary me-2">{{ entry.exerciseNiveau | titlecase }}</span>
+            
+            <div class="mt-3">
+              <button class="btn btn-sm btn-outline-primary me-2" (click)="startEdit(entry)">Modifier</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteEntry(entry.historyId)">Supprimer</button>
+            </div>
+          </div>
+
+          <div *ngIf="editingEntryId === entry.historyId">
+            <h5 class="card-title mb-1">Modifier : {{ entry.exerciseName }}</h5>
+            <form [formGroup]="editForm" (ngSubmit)="saveEdit(entry.historyId)">
+              <div class="mb-2">
+                <label class="form-label">Performance :</label>
+                <input type="text" class="form-control" formControlName="performance">
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Feedback :</label>
+                <input type="text" class="form-control" formControlName="feedback">
+              </div>
+              <div>
+                <button type="submit" class="btn btn-sm btn-success me-2" [disabled]="editForm.invalid">Sauvegarder</button>
+                <button type="button" class="btn btn-sm btn-secondary" (click)="cancelEdit()">Annuler</button>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
